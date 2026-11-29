@@ -103,8 +103,8 @@ table#board { border-collapse: collapse; width: 100%; background: #111a2e; }
 .drawer-rank { color: #f5b301; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
 .drawer-sub { color: #8b98ad; font-size: 13px; }
 .close { background: #16223c; color: #e8ecf4; border: 1px solid #243350; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 14px; flex: none; }
-#d-body { padding: 16px 24px 24px; }
-#d-body dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0 0 16px; }
+#d-body { padding: 12px 24px 24px; }
+#d-body dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 0 0 12px; }
 #d-body dt { color: #8b98ad; }
 #d-body dd { margin: 0; text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .recompute { background: #16223c; border: 1px solid #243350; border-radius: 8px; padding: 12px; font-size: 14px; }
@@ -112,6 +112,8 @@ table#board { border-collapse: collapse; width: 100%; background: #111a2e; }
 #d-body ol { margin: 0; padding-left: 20px; }
 #d-body ol li { margin-bottom: 12px; }
 .verdict-line { border-top: 1px solid #243350; padding-top: 16px; font-weight: 600; }
+.tier-note { background: #16223c; border: 1px solid #f5b301; border-left: 3px solid #f5b301; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 0 0 12px; }
+.tier-note b { color: #f5b301; }
 .tier { border-collapse: collapse; width: 100%; margin: 0 0 16px; }
 .tier th, .tier td { border: 1px solid #243350; padding: 6px 10px; text-align: right; }
 .tier th { background: #16223c; text-align: left; }

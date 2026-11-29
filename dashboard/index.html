@@ -112,7 +112,7 @@
     <h3>Ranges priced per kind</h3>
     <p>Each row&rsquo;s range uses its category&rsquo;s own leave-one-out median error where the category has
     at least 8 comps; sparse kinds use the global ×3.40. The 80th percentile is shown so the tail
-    is visible too — Lending&rsquo;s median is ×7.26 but its 80th percentile is ×44.68.</p>
+    is visible too — Lending&rsquo;s median is ×7.26 but its 80th percentile is ×31.16.</p>
     <table class="valid">
       <thead><tr><th>Category</th><th>Comps</th><th>Band (median)</th><th>80th percentile</th></tr></thead>
       <tbody id="bands-body">
@@ -135,7 +135,7 @@
 
     <h3>Own-token share by category</h3>
     <p>Median market cap per dollar of TVL among the comps in each category (categories with at
-    least 4 comps). This is what the curve is up against: a dollar of TVL is worth 12 cents of
+    least 4 comps). This is what the curve is up against: a dollar of TVL is worth 13 cents of
     market cap for a typical Lending comp and 28 cents for a typical RWA comp. Shown per protocol
     in the detail view.</p>
     <table class="valid">
@@ -144,7 +144,7 @@
     </table>
 
     <h3>Every candidate model, tested — what was kept and what was dropped</h3>
-    <p>Forty-five value models and seven odds models were fitted and validated the same way:
+    <p>Forty-five challenger value models and seven challenger odds models were fitted and validated the same way:
     leave-one-out, walk-forward (oldest 70% fit, newest 30% tested) and 10-fold, median error
     multiple on market cap. The plain log-log curve is kept because nothing beat it on all three
     tests. The quadratic term is the instructive near-miss: it looked better on the headline

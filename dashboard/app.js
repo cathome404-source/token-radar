@@ -398,15 +398,18 @@ function openDrawer(slug) {
     var tierHtml = '';
     if (isPre) {
       tierHtml = '<h3>Deposit tiers — netted $/hour</h3>' +
-        '<table class="tier"><thead><tr><th>Deposit</th><th>Farmer value</th><th>$/hour net</th></tr></thead><tbody>' +
+        '<p class="tier-note">Board verdict: <b>' + row.vd.toUpperCase() + ' at $' + row.uh + '/hour</b>, ' +
+        'priced at a $10,000 average deposit. The tiers below re-price the same netting at a $50 / ' +
+        '$100 / $250 deposit: the farmer value shrinks with the deposit but the gas does not, so ' +
+        'small deposits go negative. Same arithmetic, smaller deposit — not a contradiction.</p>' +
+        '<table class="tier"><thead><tr><th>Deposit</th><th>Farmer value</th><th>$/hour net (after gas, at this deposit)</th></tr></thead><tbody>' +
         [50, 100, 250].map(function (dep) {
-          var fv = Math.round(row.v * D.assumptions.allocation_share * (dep / row.t));
+          var fv = row.v * D.assumptions.allocation_share * (dep / row.t);
           return '<tr><td>$' + dep + '</td><td>' + fmtMoney(fv) + '</td><td>$' + tierPerHour(row, dep).toFixed(2) + '</td></tr>';
         }).join('') + '</tbody></table>' +
-        '<p class="recompute">The board&rsquo;s $/hour prices a $10,000 deposit (one farmer per $10,000 of TVL). ' +
-        'A smaller deposit earns the same fraction of the farmer value while paying the same gas, ' +
-        'so the $/hour falls as the deposit shrinks — a $50 deposit in a multi-billion-dollar ' +
-        'protocol can lose money even when the board verdict is farm or thin.</p>';
+        '<p class="recompute">A $50 deposit in a multi-billion-dollar protocol earns cents of farmer value ' +
+        'while paying the same gas as a large one — that is why the tiers above are negative even ' +
+        'when the board verdict is farm or thin.</p>';
     }
     var verdictLine = isPre
       ? 'Verdict: ' + row.vd.toUpperCase() + ' — expected ' + fmtUsd(row.ev) + ' per farmer at $' + row.uh +
