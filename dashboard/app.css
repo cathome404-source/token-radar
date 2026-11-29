@@ -23,7 +23,8 @@ main, .top, footer { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
 .kpi-l { display: block; color: #8b98ad; font-size: 12px; margin-top: 4px; }
 
 /* Lede + method + self-check */
-.lede { background: #111a2e; border-left: 3px solid #f5b301; padding: 16px; margin: 0 0 24px; }
+.lede { background: #111a2e; border-left: 3px solid #f5b301; padding: 16px; margin: 0 0 16px; }
+.evidence { background: #111a2e; border-left: 3px solid #f5b301; padding: 10px 16px; margin: 0 0 16px; font-size: 14px; }
 .selfcheck { background: #111a2e; border: 1px solid #243350; border-radius: 8px; padding: 16px; margin: 0 0 24px; }
 .selfcheck h2 { color: #f5b301; font-size: 18px; margin: 0 0 8px; }
 .selfcheck p { color: #c6cede; margin: 0 0 12px; }

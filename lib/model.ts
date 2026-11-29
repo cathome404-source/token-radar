@@ -69,6 +69,10 @@ export interface LaunchFit {
   dated_n: number;
   median_age_days: number;
   cv_logloss: number;
+  /** 5-fold CV Brier score of the kept odds fit (same folds as cv_logloss). */
+  brier_cv: number;
+  /** Brier score of the no-skill base rate (overall share with a token). */
+  brier_base: number;
 }
 
 export interface KindBand {
@@ -199,7 +203,7 @@ export class SnapshotError extends Error {
   }
 }
 
-export const MODEL_VERSION = 'radar-3-fitted';
+export const MODEL_VERSION = 'radar-4-fitted';
 export const AVG_DEPOSIT_USD = 10_000;
 export const ALLOCATION_SHARE = 0.1;
 export const FARM_THRESHOLD = 25;
@@ -379,6 +383,7 @@ export function fitLaunchOdds(protocols: SnapshotProtocol[], asOf: string): Laun
   }
   let lossSum = 0;
   let lossN = 0;
+  let brierSum = 0;
   for (let f = 0; f < 5; f++) {
     const testIdx = new Set(order.filter((_, k) => k % 5 === f));
     const train = rows.filter((_, i) => !testIdx.has(i));
@@ -389,8 +394,12 @@ export function fitLaunchOdds(protocols: SnapshotProtocol[], asOf: string): Laun
       const pr = Math.min(1 - 1e-9, Math.max(1e-9, 1 / (1 + Math.exp(-z))));
       lossSum += -(r.y * Math.log(pr) + (1 - r.y) * Math.log(1 - pr));
       lossN++;
+      brierSum += (pr - r.y) * (pr - r.y);
     }
   }
+  // No-skill base rate: predict the overall share with a token for every protocol.
+  const baseRate = rows.reduce((s, r) => s + r.y, 0) / rows.length;
+  const brierBase = rows.reduce((s, r) => s + (baseRate - r.y) * (baseRate - r.y), 0) / rows.length;
   return {
     b0: beta[0]!,
     b1: beta[1]!,
@@ -399,6 +408,8 @@ export function fitLaunchOdds(protocols: SnapshotProtocol[], asOf: string): Laun
     dated_n: dated.length,
     median_age_days: medianAge,
     cv_logloss: Math.round((lossSum / lossN) * 10000) / 10000,
+    brier_cv: Math.round((brierSum / lossN) * 10000) / 10000,
+    brier_base: Math.round(brierBase * 10000) / 10000,
   };
 }
 
@@ -890,7 +901,7 @@ export function buildRadar(snapshot: Snapshot): BuiltRadar {
     floor_usd: snapshot.floor_usd,
     model_version: MODEL_VERSION,
     fit: { intercept: fit.intercept, slope: fit.slope, n: fit.n, r2: fit.r2 },
-    launch: { b0: launch.b0, b1: launch.b1, b2: launch.b2, n: launch.n, dated_n: launch.dated_n, median_age_days: launch.median_age_days, cv_logloss: launch.cv_logloss },
+    launch: { b0: launch.b0, b1: launch.b1, b2: launch.b2, n: launch.n, dated_n: launch.dated_n, median_age_days: launch.median_age_days, cv_logloss: launch.cv_logloss, brier_cv: launch.brier_cv, brier_base: launch.brier_base },
     validation,
     counts: {
       snapshot: snapshot.protocols.length,

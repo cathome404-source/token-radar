@@ -500,7 +500,7 @@ function fillStatics() {
   $('kpi-cover').textContent = D.counts.snapshot + '/' + D.counts.snapshot;
   $('kpi-loo').textContent = 'LOO ×' + D.validation.loo_median.toFixed(2);
   $('kpi-wf').textContent = 'Walk-forward ×' + D.validation.wf_median.toFixed(2);
-  $('kpi-comps').textContent = 'n=' + D.fit.n + ', R² ' + D.fit.r2.toFixed(3);
+  $('kpi-brier').textContent = 'Brier ' + D.launch.brier_cv.toFixed(4);
   $('cnt-pre').textContent = D.counts.pre_token;
   $('cnt-live').textContent = D.counts.live;
   $('cnt-set').textContent = D.counts.set_aside;

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar — which pre-token protocols are worth farming</title>
+<title>Token Radar — value curve LOO ×3.40, odds Brier 0.2174, every term tested twice</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="top">
   <div class="brand">TOKEN RADAR</div>
-  <div class="sub">Snapshot 2026-11-14 · DefiLlama protocol index · model radar-3-fitted</div>
+  <div class="sub">Snapshot 2026-11-14 · DefiLlama protocol index · model radar-4-fitted · odds Brier 0.2174 vs base 0.2500</div>
 </header>
 
 <main>
@@ -20,41 +20,22 @@
     <div class="kpi"><span class="kpi-v" id="kpi-cover">758/758</span><span class="kpi-l">Protocols accounted for</span></div>
     <div class="kpi"><span class="kpi-v" id="kpi-loo">LOO ×3.40</span><span class="kpi-l">Leave-one-out median error</span></div>
     <div class="kpi"><span class="kpi-v" id="kpi-wf">Walk-forward ×3.41</span><span class="kpi-l">Walk-forward median error</span></div>
-    <div class="kpi"><span class="kpi-v" id="kpi-comps">n=128, R² 0.194</span><span class="kpi-l">Comps in the value curve</span></div>
+    <div class="kpi"><span class="kpi-v" id="kpi-brier">Brier 0.2174</span><span class="kpi-l">Launch odds, 5-fold CV (base 0.2500)</span></div>
   </section>
 
   <p class="lede">Every protocol in the 2026-11-14 DefiLlama index is scored the same way: a value curve
-  fitted on the 128 protocols whose token already trades turns TVL into an expected market cap, and
-  launch odds fitted on the 645 protocols whose listing date is known turn age and size into the chance
-  a protocol launches a token at all. Implied value is launch odds times expected market cap, and the
-  farm verdict prices that value per hour of work, net of gas and of the opportunity cost of the
-  capital. Implied value = launch odds × expected market cap from the comps curve. The comps
-  curve&rsquo;s median error is ×3.40, so every value is shown as a range, not a false point estimate —
-  and the range is priced per kind: where a category has at least 8 comps, the band is that
-  category&rsquo;s own leave-one-out error (RWA ×1.59, Yield ×3.96, Dexs ×5.28, Lending ×7.26);
-  sparse kinds use the global ×3.40. A Lending launch is shown with a wider range than an RWA launch
-  because the curve really is that much worse for Lending. Every rank also carries the rank range its
-  value range allows: rank #1 with a range of #1–4 is an honest #1.</p>
+  fitted on the 128 protocols whose token already trades (n=128, R² 0.194) turns TVL into an expected
+  market cap, and launch odds fitted on the 645 protocols whose listing date is known turn age and
+  size into the chance a protocol launches a token at all. Implied value = launch odds × expected
+  market cap. The curve&rsquo;s median error is ×3.40, so every value is a range, not a point estimate —
+  priced per kind where a category has at least 8 comps — and every rank carries the range its value
+  range allows: pre-token #1 Steakhouse Financial is honestly #1–#129.</p>
 
-  <section class="selfcheck" aria-label="Cover self-check">
-    <h2>Cover self-check — this page verifies itself</h2>
-    <p>These nine checks run in your browser against the data file this page reads. They are not
-    claims in a document; they are the page checking its own arithmetic and coverage, live.</p>
-    <table class="valid">
-      <thead><tr><th>Check</th><th>Result</th></tr></thead>
-      <tbody id="selfcheck-body">
-        <tr><td>Watchlist 40/40 on the board</td><td class="num" data-check="watchlist">…</td></tr>
-        <tr><td>Coverage 758/758 (board + set aside)</td><td class="num" data-check="coverage">…</td></tr>
-        <tr><td>Ranks 1–614, values non-increasing</td><td class="num" data-check="ranks">…</td></tr>
-        <tr><td>Every row&rsquo;s expected market cap recomputes from TVL</td><td class="num" data-check="em">…</td></tr>
-        <tr><td>Every pre-token implied value = P(launch) × expected market cap</td><td class="num" data-check="implied">…</td></tr>
-        <tr><td>Every range = value ÷ band to × band, with the row&rsquo;s own kind band</td><td class="num" data-check="range">…</td></tr>
-        <tr><td>Farm steps valid on every row (3–12 steps, 20–600 characters)</td><td class="num" data-check="steps">…</td></tr>
-        <tr><td>Set aside 144, each with a reason</td><td class="num" data-check="setaside">…</td></tr>
-        <tr><td>Every P(launch) recomputes from the logistic</td><td class="num" data-check="odds">…</td></tr>
-      </tbody>
-    </table>
-  </section>
+  <p class="evidence">Terms kept: log-TVL only — 1 of 46 value models survived leave-one-out +
+  walk-forward + 10-fold; category, growth and age terms were tested and dropped. Odds: age +
+  log-TVL only, 5-fold CV log-loss 0.6260, Brier 0.2174 vs base 0.2500. 758 protocols: 198 pre-token
+  ranked · 416 live · 144 set aside — every protocol in exactly one group.</p>
+
 
   <section class="controls" aria-label="Board controls">
     <input id="q" type="search" placeholder="Search name, slug, category or chain" aria-label="Search">
@@ -83,6 +64,26 @@
     </div>
     <p id="empty" class="empty" hidden>No rows match these filters.</p>
     <p class="hint">Click a row (or press Enter on it) for the model breakdown and the costed farm plan.</p>
+  </section>
+
+  <section class="selfcheck" aria-label="Cover self-check">
+    <h2>Cover self-check — this page verifies itself</h2>
+    <p>These nine checks run in your browser against the data file this page reads. They are not
+    claims in a document; they are the page checking its own arithmetic and coverage, live.</p>
+    <table class="valid">
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody id="selfcheck-body">
+        <tr><td>Watchlist 40/40 on the board</td><td class="num" data-check="watchlist">…</td></tr>
+        <tr><td>Coverage 758/758 (board + set aside)</td><td class="num" data-check="coverage">…</td></tr>
+        <tr><td>Ranks 1–614, values non-increasing</td><td class="num" data-check="ranks">…</td></tr>
+        <tr><td>Every row&rsquo;s expected market cap recomputes from TVL</td><td class="num" data-check="em">…</td></tr>
+        <tr><td>Every pre-token implied value = P(launch) × expected market cap</td><td class="num" data-check="implied">…</td></tr>
+        <tr><td>Every range = value ÷ band to × band, with the row&rsquo;s own kind band</td><td class="num" data-check="range">…</td></tr>
+        <tr><td>Farm steps valid on every row (3–12 steps, 20–600 characters)</td><td class="num" data-check="steps">…</td></tr>
+        <tr><td>Set aside 144, each with a reason</td><td class="num" data-check="setaside">…</td></tr>
+        <tr><td>Every P(launch) recomputes from the logistic</td><td class="num" data-check="odds">…</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="method" aria-label="Method">
@@ -125,7 +126,8 @@
     promise, and the pattern is lumpy (the 90–180 day bucket launched less than the 0–90 day one).
     The logistic is fitted on the 645 dated protocols; 5-fold cross-validated log-loss
     <span id="v-cv">0.6260</span> (lower is better), against 0.6407 for the v1 fit that imputed
-    age for the undated protocols.</p>
+    age for the undated protocols, and 5-fold cross-validated Brier score 0.2174 against a
+    base-rate 0.2500 — the odds beat guessing the overall share with a token, but only just.</p>
     <table class="valid">
       <thead><tr><th>Age bucket</th><th>Protocols</th><th>Share with a token</th></tr></thead>
       <tbody id="age-body"></tbody>
@@ -247,7 +249,7 @@
 </main>
 
 <footer>
-  <p>Token Radar · sealed snapshot 2026-11-14 · model radar-3-fitted · 614 board rows + 144 set aside = 758 protocols. No network: this page reads only its own data file.</p>
+  <p>Token Radar · sealed snapshot 2026-11-14 · model radar-4-fitted · 614 board rows + 144 set aside = 758 protocols. No network: this page reads only its own data file.</p>
 </footer>
 
 <dialog id="drawer" aria-label="Protocol detail">

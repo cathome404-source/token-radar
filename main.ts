@@ -93,7 +93,7 @@ process.stdout.write(
     `token radar: value curve log(mcap) = ${fit.intercept.toFixed(4)} + ${fit.slope.toFixed(4)} * log(TVL) on ${fit.n} comps (R2 ${fit.r2.toFixed(3)}); ` +
     `validation LOO x${validation.loo_median}, walk-forward x${validation.wf_median}, 10-fold x${validation.kfold_median}\n` +
     `token radar: launch odds logistic b0=${launch.b0.toFixed(4)} b1=${launch.b1.toFixed(4)} b2=${launch.b2.toFixed(4)} on ${launch.dated_n} dated protocols ` +
-    `(median age ${launch.median_age_days}d for undated); 5-fold CV log-loss ${launch.cv_logloss}\n` +
+    `(median age ${launch.median_age_days}d for undated); 5-fold CV log-loss ${launch.cv_logloss}, Brier ${launch.brier_cv} vs base ${launch.brier_base}\n` +
     `token radar: per-kind bands: ${bands}; sparse kinds use the global x${validation.bands.global}\n` +
     `token radar: board ${board.length} rows (${radar.counts.pre_token} pre-token, ${radar.counts.live} live, ${radar.counts.set_aside} set aside); ` +
     `top pre-token ${top.map((r) => `${r.slug} $${r.implied_value_usd.toLocaleString('en-US')} (#${r.pre_rank}, range #${r.rank_low}-${r.rank_high})`).join(', ')}\n` +
